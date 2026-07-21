@@ -1,0 +1,7 @@
+这是参考内容。
+启动服务器：python -m http.server 8000
+访问服务器：http://localhost:8000
+若是移动端访问，需要ipv4地址:8000
+ipv4地址在cmd中用ipconfig查询
+关闭服务器：Ctrl+C
+清除缓存：Ctrl+F5
