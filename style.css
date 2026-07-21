@@ -194,8 +194,19 @@ p {
     }
 }
 
-/* 图片按钮样式 */
+/* 图片按钮容器 - 自动排列 + 居中 */
+.image-btn-container {
+    display: flex;
+    flex-wrap: wrap; /* 允许按钮自动换行 */
+    justify-content: center; /* 水平居中 + 自动分配间距 */
+    gap: 1.5rem; /* 按钮之间的间距 */
+    margin: 2rem 0;
+}
+
+/* 图片按钮自身样式 */
 .image-btn {
+    width: auto;
+    flex: 0 0 auto; /* 按钮宽度由内容决定，不拉伸 */
     display: inline-block;
     text-decoration: none;
     border: none;
@@ -203,27 +214,44 @@ p {
     transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-    /* 移除图片默认边框和间距 */
     .image-btn img {
         display: block;
-        max-width: 50%;
+        width: auto;
+        max-width: 40%;
         height: auto;
         border: none;
         vertical-align: middle;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     }
 
-    /* 悬停反馈：轻微放大 + 透明度变化 */
     .image-btn:hover {
         transform: scale(1.05);
         opacity: 0.9;
     }
 
-    /* 点击反馈：轻微缩小 */
     .image-btn:active {
         transform: scale(0.95);
     }
 
+/* 强制图片按钮为行内块级，宽度由内容决定 */
+main .image-btn {
+    display: inline-block !important;
+    width: auto !important;
+    flex: 0 0 auto !important;
+}
+
+    main .image-btn img {
+        width: auto !important; /* 强制由图片原始尺寸决定 */
+        max-width: 280px !important; /* 防止超出容器 */
+        height: auto !important; /* 保持宽高比 */
+        display: block !important; /* 消除行内元素底部间隙 */
+    }
+
+/* 移动端适配：小屏幕减小间距 */
+@media (max-width: 768px) {
+    .image-btn-container {
+        gap: 1rem;
+    }
+}
 /* 观看视频按钮样式 */
 .btn-watch {
     display: flex; 
@@ -244,3 +272,135 @@ p {
         background-color: #ea708e;
         transform: translateY(-2px);
     }
+
+/* 帖子顶部导航栏 */
+.post-header {
+    background-color: #8adfff;
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.post-nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.btn-nav {
+    background: none;
+    border: none;
+    color: #384d98;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    transition: opacity 0.3s ease;
+}
+
+    .btn-nav:hover:not(:disabled) {
+        opacity: 0.7;
+    }
+
+    .btn-nav:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+    }
+
+.post-counter {
+    color: #384d98;
+    font-size: 0.9rem;
+    min-width: 60px;
+    text-align: center;
+}
+
+/* 帖子内容区 */
+.post-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+
+.post-content h1 {
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+.post-content p {
+    line-height: 2;
+    color: #444;
+    margin-bottom: 1.5rem;
+    text-align: justify;
+    font-size: 1.1rem ;
+    display: contents;
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+    .post-header {
+        padding: 0.8rem 1rem;
+    }
+
+    .post-container {
+        padding: 2rem 1rem;
+    }
+
+    .post-content p {
+        font-size: 1rem;
+    }
+}
+
+/* 帖子列表区块 */
+.posts-list-section {
+    max-width: 800px;
+    margin: 3rem auto;
+    padding: 0 2rem;
+}
+.posts-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.post-card {
+    display: block;
+    padding: 1.5rem;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    border-left: 4px solid #50d0d0;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .post-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .post-card h3 {
+        margin: 0 0 0.5rem;
+        font-size: 1.1rem;
+        color: #333;
+    }
+
+    .post-card .post-date {
+        margin: 0;
+        font-size: 0.9rem;
+        color: #999;
+    }
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+    .posts-list {
+        grid-template-columns: 1fr;
+    }
+
+    .posts-list-section {
+        padding: 0 1rem;
+    }
+}

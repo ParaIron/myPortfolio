@@ -19,7 +19,7 @@
             <p>收录作者高中时期的数学科普小文章</p>
             <div class="pitem">
                 <h3>基本不等式与柯西不等式</h3>
-                <p>什么是基本不等式？让我们一起学习一下吧！</p>
+                <p>什么是基本不等式？让我们跟着莲之空的大家一起学习吧！</p>
                 <a href="pdf/jbbds.pdf"
                    target="_blank"
                    rel="noopener noreferrer"
@@ -37,6 +37,7 @@
                     阅读
                 </a>
             </div>
+            <!--
             <h2>其他数学作品</h2>
             <p>收录作者最早期尝试写的数学内容（黑历史）</p>
             <div class="pitem">
@@ -62,6 +63,37 @@
                 <a href="story.html?id=story-002" class="btn-p">阅读</a>
             </div>
         </section>
+        <h2>数学好难部日记帖子</h2>
+        <section class="posts-list-section">
+            <div id="posts-list" class="posts-list">
+                <p>加载中...</p>
+            </div>
+        </section>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', async () => {
+                const postsList = document.getElementById('posts-list');
+
+                try {
+                    const response = await fetch('post/manifest.json');
+                    if (!response.ok) throw new Error('清单加载失败');
+                    const manifest = await response.json();
+                    const reversedManifest = manifest.reverse();
+                    
+                    const html = manifest.map(post => `
+                        <a href="post.html?id=${post.id}" class="post-card">
+                            <h3>${post.title}</h3>
+                            <p class="post-date">${post.date}</p>
+                        </a>
+                    `).join('');
+                    postsList.innerHTML = html || '<p>暂无帖子</p>';
+                } catch (error) {
+                    console.error('加载帖子列表出错:', error);
+                    postsList.innerHTML = '<p style="color: red;">帖子列表加载失败</p>';
+                }
+            });
+        </script>
+        -->
     </main>
 
     <footer>
